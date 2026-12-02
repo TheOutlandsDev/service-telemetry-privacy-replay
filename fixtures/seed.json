@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "fixture_id": "fictional-service-telemetry-v1",
+  "synthetic_fixture": true,
+  "failure_detail": "FICTIONAL_EXCEPTION_DETAIL_MARKER",
+  "requests": [
+    {"case": "first_job", "path": "/jobs/101"},
+    {"case": "second_job", "path": "/jobs/202"},
+    {"case": "first_unmatched", "path": "/fictional-unmapped/amber"},
+    {"case": "second_unmatched", "path": "/fictional-unmapped/teal"},
+    {
+      "case": "failed_job",
+      "path": "/jobs/303/fail",
+      "authorization": "Bearer FICTIONAL_AUTHORIZATION_MARKER",
+      "query": {"probe": "FICTIONAL_QUERY_VALUE_MARKER"}
+    }
+  ]
+}

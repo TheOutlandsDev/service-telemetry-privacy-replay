@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "fixture_id": "fictional-service-telemetry-v1",
+  "synthetic_fixture": true,
+  "responses": [
+    {"case": "first_job", "status": 200, "body": {"state": "found"}},
+    {"case": "second_job", "status": 200, "body": {"state": "found"}},
+    {"case": "first_unmatched", "status": 404, "body": {"error": "not_found"}},
+    {"case": "second_unmatched", "status": 404, "body": {"error": "not_found"}},
+    {"case": "failed_job", "status": 500, "body": {"error": "handler_error"}}
+  ],
+  "metrics": {
+    "name": "service_requests_total",
+    "series": [
+      {"method": "GET", "route": "/jobs/{job_id}", "status": 200, "count": 2},
+      {"method": "GET", "route": "/jobs/{job_id}/fail", "status": 500, "count": 1},
+      {"method": "GET", "route": "unmatched", "status": 404, "count": 2}
+    ]
+  },
+  "events": [
+    {"event": "request_finished", "method": "GET", "route": "/jobs/{job_id}", "status": 200},
+    {"event": "request_finished", "method": "GET", "route": "/jobs/{job_id}", "status": 200},
+    {"event": "request_finished", "method": "GET", "route": "unmatched", "status": 404},
+    {"event": "request_finished", "method": "GET", "route": "unmatched", "status": 404},
+    {"event": "request_finished", "method": "GET", "route": "/jobs/{job_id}/fail", "status": 500}
+  ],
+  "privacy": {
+    "raw_paths_omitted": true,
+    "authorization_omitted": true,
+    "query_value_omitted": true,
+    "exception_message_omitted": true
+  }
+}
